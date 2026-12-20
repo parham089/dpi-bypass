@@ -6,7 +6,7 @@ use std::thread;
 
 static RUNNING: AtomicBool = AtomicBool::new(false);
 
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_com_example_dpibypass_NativeBridge_startEngine(
     _env: JNIEnv,
     _class: JClass,
@@ -27,7 +27,7 @@ pub extern "system" fn Java_com_example_dpibypass_NativeBridge_startEngine(
     1
 }
 
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_com_example_dpibypass_NativeBridge_stopEngine(
     _env: JNIEnv,
     _class: JClass,
